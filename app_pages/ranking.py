@@ -12,13 +12,11 @@ if not participantes:
 else:
     df = pd.DataFrame(participantes)
     df = df.rename(columns={
-        "nome": "Nome",
-        "email": "Email",
-        "telefone": "Telefone",
+        "nome": "Participante",
         "created_at": "Inscrito em",
     })
     st.dataframe(
-        df[["Nome", "Email", "Telefone", "Inscrito em"]],
+        df[["Participante", "Inscrito em"]],
         hide_index=True,
         column_config={
             "Inscrito em": st.column_config.DatetimeColumn(

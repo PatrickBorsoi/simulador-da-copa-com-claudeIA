@@ -67,7 +67,7 @@ SUPABASE_KEY = "<anon key>"
 
 ```toml
 SUPABASE_URL = "https://yqhxclmtnsqjcghjxjcc.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHhjbG10bnNxamNnaGp4amNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NTg5ODAsImV4cCI6MjA5NzAzNDk4MH0.hqD6SVoM2zinGSw-C8QPk8Qo3NiHVqwN2O2YJ7PMPO4"
+SUPABASE_KEY = "<your-anon-key>"
 ```
 
 5. Click **Deploy** — the app will be live in ~1 minute.

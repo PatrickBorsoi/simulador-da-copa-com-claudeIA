@@ -1,3 +1,4 @@
+import hashlib
 import os
 
 import streamlit as st
@@ -22,9 +23,19 @@ def get_client() -> Client:
     return create_client(_secret("SUPABASE_URL"), _secret("SUPABASE_KEY"))
 
 
+def _hash_telefone(telefone: str) -> str:
+    """SHA-256 one-way hash of the phone number — original is never stored."""
+    try:
+        pepper = st.secrets.get("PHONE_PEPPER", "bolao2026")
+    except Exception:
+        pepper = "bolao2026"
+    digits = "".join(c for c in telefone if c.isdigit())
+    return hashlib.sha256(f"{pepper}:{digits}".encode()).hexdigest()
+
+
 def criar_participante(nome: str, telefone: str, email: str) -> dict:
     result = get_client().table("participantes").insert(
-        {"nome": nome, "telefone": telefone, "email": email.strip().lower()}
+        {"nome": nome, "telefone": _hash_telefone(telefone), "email": email.strip().lower()}
     ).execute()
     return result.data[0]
 
@@ -44,11 +55,31 @@ def salvar_palpites(participante_id: str, palpites: dict) -> None:
     ).execute()
 
 
+def stats_grupos() -> list[dict]:
+    result = (
+        get_client()
+        .table("palpites")
+        .select("grupo, primeiro_lugar, segundo_lugar")
+        .execute()
+    )
+    return result.data
+
+
+def stats_bracket() -> list[dict]:
+    result = (
+        get_client()
+        .table("palpites_bracket")
+        .select("jogo_id, vencedor")
+        .execute()
+    )
+    return result.data
+
+
 def listar_participantes() -> list:
     result = (
         get_client()
         .table("participantes")
-        .select("nome, email, telefone, created_at")
+        .select("nome, created_at")
         .order("created_at", desc=True)
         .execute()
     )

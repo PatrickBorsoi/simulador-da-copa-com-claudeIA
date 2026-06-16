@@ -40,10 +40,11 @@ if "participante_nome" not in st.session_state:
 
 page = st.navigation(
     [
-        st.Page("app_pages/grupos.py",      title="Grupos",      icon=":material/public:"),
-        st.Page("app_pages/chaveamento.py", title="Chaveamento", icon=":material/account_tree:"),
-        st.Page("app_pages/participar.py",  title="Participar",  icon=":material/sports_soccer:"),
-        st.Page("app_pages/ranking.py",     title="Ranking",     icon=":material/leaderboard:"),
+        st.Page("app_pages/grupos.py",       title="Grupos",        icon=":material/public:"),
+        st.Page("app_pages/chaveamento.py",  title="Chaveamento",   icon=":material/account_tree:"),
+        st.Page("app_pages/participar.py",   title="Participar",    icon=":material/sports_soccer:"),
+        st.Page("app_pages/ranking.py",      title="Ranking",       icon=":material/leaderboard:"),
+        st.Page("app_pages/estatisticas.py", title="Estatísticas",  icon=":material/bar_chart:"),
     ],
     position="top",
 )
